@@ -12,7 +12,7 @@ Includes CI/CD pipelines built with Jenkins and deployed on AWS EC2.
 - REST API for survey submission
 - Validates form fields (name, email, satisfaction rating, etc.)
 - Collects feedback on campus experience and student interests
-- Stores submission data in-memory (or can connect to DB)
+- Persists survey responses in MySQL via Spring Data JPA
 - Accessible via public endpoint hosted on AWS EC2
 - Jenkins pipeline for automated build, test, and deployment
 
@@ -28,3 +28,7 @@ Includes CI/CD pipelines built with Jenkins and deployed on AWS EC2.
 | Deployment    | JAR via SCP or Docker (optional) |
 
 ---
+
+## Database configuration
+
+The service persists surveys with Spring Data JPA and MySQL. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` in the runtime environment before starting the application.
