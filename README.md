@@ -32,3 +32,11 @@ Includes CI/CD pipelines built with Jenkins and deployed on AWS EC2.
 ## Database configuration
 
 The service persists surveys with Spring Data JPA and MySQL. Set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` in the runtime environment before starting the application.
+
+## Run the local demo
+
+With JDK 17 or 21 installed, run `bash ./mvnw spring-boot:run -Dspring-boot.run.profiles=demo`. Open `http://localhost:8080/api/surveys`. The demo profile uses an in-memory H2 database and starts with an empty survey list.
+
+```sh
+curl -X POST http://localhost:8080/api/surveys -H 'Content-Type: application/json' -d '{"firstName":"Demo","lastName":"Visitor"}'
+```
